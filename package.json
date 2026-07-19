@@ -1,0 +1,16 @@
+{
+  "name": "simple-markdown-reader",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.15.0",
+  "scripts": {
+    "build:core": "pnpm --filter @smr/core build",
+    "test": "pnpm --filter @smr/core test",
+    "dev:desktop": "pnpm build:core && pnpm --filter desktop tauri dev",
+    "build:desktop": "pnpm build:core && pnpm --filter desktop tauri build"
+  }
+}
