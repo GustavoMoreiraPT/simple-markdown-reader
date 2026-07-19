@@ -20,6 +20,11 @@ fn read_markdown_file(path: String) -> Result<OpenedFile, String> {
     load_markdown_file(&path)
 }
 
+#[tauri::command]
+fn write_markdown_file(path: String, content: String) -> Result<(), String> {
+    fs::write(&path, content).map_err(|e| format!("Could not save {path}: {e}"))
+}
+
 /// Returns the file passed on the command line when the app was launched
 /// (e.g. via double-click / "Open with" once file association is wired up),
 /// skipping the executable path itself and any non-existent-file arguments.
@@ -36,7 +41,11 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![read_markdown_file, get_initial_file])
+        .invoke_handler(tauri::generate_handler![
+            read_markdown_file,
+            write_markdown_file,
+            get_initial_file
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
